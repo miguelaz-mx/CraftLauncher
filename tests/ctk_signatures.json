@@ -1,0 +1,903 @@
+{
+ "CTkInputDialog": {
+  "init": [
+   "fg_color",
+   "text_color",
+   "button_fg_color",
+   "button_hover_color",
+   "button_text_color",
+   "entry_fg_color",
+   "entry_border_color",
+   "entry_text_color",
+   "title",
+   "font",
+   "text"
+  ],
+  "bases": [
+   "CTkToplevel"
+  ],
+  "kwargs": false
+ },
+ "CTkToplevel": {
+  "init": [
+   "fg_color"
+  ],
+  "bases": [
+   "tkinter.Toplevel",
+   "CTkAppearanceModeBaseClass",
+   "CTkScalingBaseClass"
+  ],
+  "kwargs": true,
+  "configure": [
+   "fg_color"
+  ],
+  "tk_passthrough": [
+   "bd",
+   "borderwidth",
+   "class",
+   "container",
+   "cursor",
+   "height",
+   "highlightbackground",
+   "highlightthickness",
+   "master",
+   "menu",
+   "relief",
+   "screen",
+   "takefocus",
+   "use",
+   "visual",
+   "width"
+  ]
+ },
+ "CTk": {
+  "init": [
+   "fg_color"
+  ],
+  "bases": [
+   "CTK_PARENT_CLASS",
+   "CTkAppearanceModeBaseClass",
+   "CTkScalingBaseClass"
+  ],
+  "kwargs": true,
+  "configure": [
+   "fg_color"
+  ],
+  "tk_passthrough": [
+   "baseName",
+   "bd",
+   "borderwidth",
+   "class",
+   "className",
+   "container",
+   "cursor",
+   "height",
+   "highlightthickness",
+   "menu",
+   "padx",
+   "pady",
+   "relief",
+   "screen",
+   "screenName",
+   "sync",
+   "takefocus",
+   "use",
+   "useTk",
+   "visual",
+   "width"
+  ]
+ },
+ "CTkScrollableFrame": {
+  "init": [
+   "master",
+   "width",
+   "height",
+   "corner_radius",
+   "border_width",
+   "bg_color",
+   "fg_color",
+   "border_color",
+   "scrollbar_fg_color",
+   "scrollbar_button_color",
+   "scrollbar_button_hover_color",
+   "label_fg_color",
+   "label_text_color",
+   "label_text",
+   "label_font",
+   "label_anchor",
+   "orientation"
+  ],
+  "bases": [
+   "tkinter.Frame",
+   "CTkAppearanceModeBaseClass",
+   "CTkScalingBaseClass"
+  ],
+  "kwargs": false,
+  "configure": [
+   "border_width",
+   "corner_radius",
+   "fg_color",
+   "height",
+   "label_anchor",
+   "label_fg_color",
+   "label_font",
+   "label_text",
+   "label_text_color",
+   "scrollbar_button_color",
+   "scrollbar_button_hover_color",
+   "scrollbar_fg_color",
+   "width"
+  ]
+ },
+ "CTkSwitch": {
+  "init": [
+   "master",
+   "width",
+   "height",
+   "switch_width",
+   "switch_height",
+   "corner_radius",
+   "border_width",
+   "button_length",
+   "bg_color",
+   "fg_color",
+   "border_color",
+   "progress_color",
+   "button_color",
+   "button_hover_color",
+   "text_color",
+   "text_color_disabled",
+   "text",
+   "font",
+   "textvariable",
+   "onvalue",
+   "offvalue",
+   "variable",
+   "hover",
+   "command",
+   "state"
+  ],
+  "bases": [
+   "CTkBaseClass"
+  ],
+  "kwargs": true,
+  "configure": [
+   "border_color",
+   "border_width",
+   "button_color",
+   "button_hover_color",
+   "button_length",
+   "command",
+   "corner_radius",
+   "fg_color",
+   "font",
+   "hover",
+   "offvalue",
+   "onvalue",
+   "progress_color",
+   "state",
+   "switch_height",
+   "switch_width",
+   "text",
+   "text_color",
+   "text_color_disabled",
+   "textvariable",
+   "variable"
+  ]
+ },
+ "CTkCheckBox": {
+  "init": [
+   "master",
+   "width",
+   "height",
+   "checkbox_width",
+   "checkbox_height",
+   "corner_radius",
+   "border_width",
+   "bg_color",
+   "fg_color",
+   "hover_color",
+   "border_color",
+   "checkmark_color",
+   "text_color",
+   "text_color_disabled",
+   "text",
+   "font",
+   "textvariable",
+   "state",
+   "hover",
+   "command",
+   "onvalue",
+   "offvalue",
+   "variable"
+  ],
+  "bases": [
+   "CTkBaseClass"
+  ],
+  "kwargs": true,
+  "configure": [
+   "border_color",
+   "border_width",
+   "checkbox_height",
+   "checkbox_width",
+   "checkmark_color",
+   "command",
+   "corner_radius",
+   "fg_color",
+   "font",
+   "hover",
+   "hover_color",
+   "offvalue",
+   "onvalue",
+   "state",
+   "text",
+   "text_color",
+   "text_color_disabled",
+   "textvariable",
+   "variable"
+  ]
+ },
+ "CTkScrollbar": {
+  "init": [
+   "master",
+   "width",
+   "height",
+   "corner_radius",
+   "border_spacing",
+   "minimum_pixel_length",
+   "bg_color",
+   "fg_color",
+   "button_color",
+   "button_hover_color",
+   "hover",
+   "command",
+   "orientation"
+  ],
+  "bases": [
+   "CTkBaseClass"
+  ],
+  "kwargs": true,
+  "configure": [
+   "border_spacing",
+   "button_color",
+   "button_hover_color",
+   "command",
+   "corner_radius",
+   "fg_color",
+   "hover"
+  ]
+ },
+ "CTkButton": {
+  "init": [
+   "master",
+   "width",
+   "height",
+   "corner_radius",
+   "border_width",
+   "border_spacing",
+   "bg_color",
+   "fg_color",
+   "hover_color",
+   "border_color",
+   "text_color",
+   "text_color_disabled",
+   "background_corner_colors",
+   "round_width_to_even_numbers",
+   "round_height_to_even_numbers",
+   "text",
+   "font",
+   "textvariable",
+   "image",
+   "state",
+   "hover",
+   "command",
+   "compound",
+   "anchor"
+  ],
+  "bases": [
+   "CTkBaseClass"
+  ],
+  "kwargs": true,
+  "configure": [
+   "anchor",
+   "background_corner_colors",
+   "border_color",
+   "border_spacing",
+   "border_width",
+   "command",
+   "compound",
+   "corner_radius",
+   "fg_color",
+   "font",
+   "hover",
+   "hover_color",
+   "image",
+   "state",
+   "text",
+   "text_color",
+   "text_color_disabled",
+   "textvariable"
+  ]
+ },
+ "CTkProgressBar": {
+  "init": [
+   "master",
+   "width",
+   "height",
+   "corner_radius",
+   "border_width",
+   "bg_color",
+   "fg_color",
+   "border_color",
+   "progress_color",
+   "variable",
+   "orientation",
+   "mode",
+   "determinate_speed",
+   "indeterminate_speed"
+  ],
+  "bases": [
+   "CTkBaseClass"
+  ],
+  "kwargs": true,
+  "configure": [
+   "border_color",
+   "border_width",
+   "corner_radius",
+   "determinate_speed",
+   "fg_color",
+   "indeterminate_speed",
+   "mode",
+   "progress_color",
+   "variable"
+  ]
+ },
+ "CTkEntry": {
+  "init": [
+   "master",
+   "width",
+   "height",
+   "corner_radius",
+   "border_width",
+   "bg_color",
+   "fg_color",
+   "border_color",
+   "text_color",
+   "placeholder_text_color",
+   "textvariable",
+   "placeholder_text",
+   "font",
+   "state"
+  ],
+  "bases": [
+   "CTkBaseClass"
+  ],
+  "kwargs": true,
+  "configure": [
+   "border_color",
+   "border_width",
+   "corner_radius",
+   "fg_color",
+   "font",
+   "placeholder_text",
+   "placeholder_text_color",
+   "show",
+   "state",
+   "text_color",
+   "textvariable"
+  ],
+  "tk_passthrough": [
+   "exportselection",
+   "insertborderwidth",
+   "insertofftime",
+   "insertontime",
+   "insertwidth",
+   "justify",
+   "selectborderwidth",
+   "show",
+   "takefocus",
+   "validate",
+   "validatecommand",
+   "xscrollcommand"
+  ]
+ },
+ "CTkComboBox": {
+  "init": [
+   "master",
+   "width",
+   "height",
+   "corner_radius",
+   "border_width",
+   "bg_color",
+   "fg_color",
+   "border_color",
+   "button_color",
+   "button_hover_color",
+   "dropdown_fg_color",
+   "dropdown_hover_color",
+   "dropdown_text_color",
+   "text_color",
+   "text_color_disabled",
+   "font",
+   "dropdown_font",
+   "values",
+   "state",
+   "hover",
+   "variable",
+   "command",
+   "justify"
+  ],
+  "bases": [
+   "CTkBaseClass"
+  ],
+  "kwargs": true,
+  "configure": [
+   "border_color",
+   "border_width",
+   "button_color",
+   "button_hover_color",
+   "command",
+   "corner_radius",
+   "dropdown_fg_color",
+   "dropdown_font",
+   "dropdown_hover_color",
+   "dropdown_text_color",
+   "fg_color",
+   "font",
+   "hover",
+   "justify",
+   "state",
+   "text_color",
+   "text_color_disabled",
+   "values",
+   "variable"
+  ]
+ },
+ "CTkFrame": {
+  "init": [
+   "master",
+   "width",
+   "height",
+   "corner_radius",
+   "border_width",
+   "bg_color",
+   "fg_color",
+   "border_color",
+   "background_corner_colors",
+   "overwrite_preferred_drawing_method"
+  ],
+  "bases": [
+   "CTkBaseClass"
+  ],
+  "kwargs": true,
+  "configure": [
+   "background_corner_colors",
+   "bg_color",
+   "border_color",
+   "border_width",
+   "corner_radius",
+   "fg_color"
+  ]
+ },
+ "CTkSegmentedButton": {
+  "init": [
+   "master",
+   "width",
+   "height",
+   "corner_radius",
+   "border_width",
+   "bg_color",
+   "fg_color",
+   "selected_color",
+   "selected_hover_color",
+   "unselected_color",
+   "unselected_hover_color",
+   "text_color",
+   "text_color_disabled",
+   "background_corner_colors",
+   "font",
+   "values",
+   "variable",
+   "dynamic_resizing",
+   "command",
+   "state",
+   "orientation"
+  ],
+  "bases": [
+   "CTkFrame"
+  ],
+  "kwargs": false,
+  "configure": [
+   "background_corner_colors",
+   "bg_color",
+   "border_width",
+   "command",
+   "corner_radius",
+   "dynamic_resizing",
+   "fg_color",
+   "font",
+   "height",
+   "selected_color",
+   "selected_hover_color",
+   "state",
+   "text_color",
+   "text_color_disabled",
+   "unselected_color",
+   "unselected_hover_color",
+   "values",
+   "variable",
+   "width"
+  ]
+ },
+ "CTkTextbox": {
+  "init": [
+   "master",
+   "width",
+   "height",
+   "corner_radius",
+   "border_width",
+   "border_spacing",
+   "bg_color",
+   "fg_color",
+   "border_color",
+   "text_color",
+   "scrollbar_button_color",
+   "scrollbar_button_hover_color",
+   "font",
+   "activate_scrollbars"
+  ],
+  "bases": [
+   "CTkBaseClass"
+  ],
+  "kwargs": true,
+  "configure": [
+   "border_color",
+   "border_spacing",
+   "border_width",
+   "corner_radius",
+   "fg_color",
+   "font",
+   "scrollbar_button_color",
+   "scrollbar_button_hover_color",
+   "text_color"
+  ],
+  "tk_passthrough": [
+   "autoseparators",
+   "cursor",
+   "exportselection",
+   "insertborderwidth",
+   "insertofftime",
+   "insertontime",
+   "insertwidth",
+   "maxundo",
+   "padx",
+   "pady",
+   "selectborderwidth",
+   "spacing1",
+   "spacing2",
+   "spacing3",
+   "state",
+   "tabs",
+   "takefocus",
+   "undo",
+   "wrap",
+   "xscrollcommand",
+   "yscrollcommand"
+  ]
+ },
+ "CTkRadioButton": {
+  "init": [
+   "master",
+   "width",
+   "height",
+   "radiobutton_width",
+   "radiobutton_height",
+   "corner_radius",
+   "border_width_unchecked",
+   "border_width_checked",
+   "bg_color",
+   "fg_color",
+   "hover_color",
+   "border_color",
+   "text_color",
+   "text_color_disabled",
+   "text",
+   "font",
+   "textvariable",
+   "variable",
+   "value",
+   "state",
+   "hover",
+   "command"
+  ],
+  "bases": [
+   "CTkBaseClass"
+  ],
+  "kwargs": true,
+  "configure": [
+   "border_color",
+   "border_width_checked",
+   "border_width_unchecked",
+   "command",
+   "corner_radius",
+   "fg_color",
+   "font",
+   "hover",
+   "hover_color",
+   "radiobutton_height",
+   "radiobutton_width",
+   "state",
+   "text",
+   "text_color",
+   "text_color_disabled",
+   "textvariable",
+   "value",
+   "variable"
+  ]
+ },
+ "CTkOptionMenu": {
+  "init": [
+   "master",
+   "width",
+   "height",
+   "corner_radius",
+   "bg_color",
+   "fg_color",
+   "button_color",
+   "button_hover_color",
+   "text_color",
+   "text_color_disabled",
+   "dropdown_fg_color",
+   "dropdown_hover_color",
+   "dropdown_text_color",
+   "font",
+   "dropdown_font",
+   "values",
+   "variable",
+   "state",
+   "hover",
+   "command",
+   "dynamic_resizing",
+   "anchor"
+  ],
+  "bases": [
+   "CTkBaseClass"
+  ],
+  "kwargs": true,
+  "configure": [
+   "anchor",
+   "button_color",
+   "button_hover_color",
+   "command",
+   "corner_radius",
+   "dropdown_fg_color",
+   "dropdown_font",
+   "dropdown_hover_color",
+   "dropdown_text_color",
+   "dynamic_resizing",
+   "fg_color",
+   "font",
+   "hover",
+   "state",
+   "text_color",
+   "text_color_disabled",
+   "values",
+   "variable"
+  ]
+ },
+ "CTkSlider": {
+  "init": [
+   "master",
+   "width",
+   "height",
+   "corner_radius",
+   "button_corner_radius",
+   "border_width",
+   "button_length",
+   "bg_color",
+   "fg_color",
+   "border_color",
+   "progress_color",
+   "button_color",
+   "button_hover_color",
+   "from_",
+   "to",
+   "state",
+   "number_of_steps",
+   "scroll_step",
+   "hover",
+   "command",
+   "variable",
+   "orientation"
+  ],
+  "bases": [
+   "CTkBaseClass"
+  ],
+  "kwargs": true,
+  "configure": [
+   "border_color",
+   "border_width",
+   "button_color",
+   "button_corner_radius",
+   "button_hover_color",
+   "button_length",
+   "command",
+   "corner_radius",
+   "fg_color",
+   "from_",
+   "hover",
+   "number_of_steps",
+   "orientation",
+   "progress_color",
+   "scroll_step",
+   "state",
+   "to",
+   "variable"
+  ]
+ },
+ "CTkTabview": {
+  "init": [
+   "master",
+   "width",
+   "height",
+   "corner_radius",
+   "border_width",
+   "bg_color",
+   "fg_color",
+   "border_color",
+   "segmented_button_fg_color",
+   "segmented_button_selected_color",
+   "segmented_button_selected_hover_color",
+   "segmented_button_unselected_color",
+   "segmented_button_unselected_hover_color",
+   "segmented_button_font",
+   "text_color",
+   "text_color_disabled",
+   "command",
+   "anchor",
+   "state"
+  ],
+  "bases": [
+   "CTkBaseClass"
+  ],
+  "kwargs": true,
+  "configure": [
+   "anchor",
+   "border_color",
+   "border_width",
+   "command",
+   "corner_radius",
+   "fg_color",
+   "segmented_button_fg_color",
+   "segmented_button_font",
+   "segmented_button_selected_color",
+   "segmented_button_selected_hover_color",
+   "segmented_button_unselected_color",
+   "segmented_button_unselected_hover_color",
+   "state",
+   "text_color",
+   "text_color_disabled"
+  ]
+ },
+ "CTkLabel": {
+  "init": [
+   "master",
+   "width",
+   "height",
+   "corner_radius",
+   "border_width",
+   "bg_color",
+   "fg_color",
+   "border_color",
+   "text_color",
+   "text_color_disabled",
+   "text",
+   "font",
+   "image",
+   "compound",
+   "anchor",
+   "wraplength"
+  ],
+  "bases": [
+   "CTkBaseClass"
+  ],
+  "kwargs": true,
+  "configure": [
+   "anchor",
+   "border_color",
+   "border_width",
+   "compound",
+   "corner_radius",
+   "fg_color",
+   "font",
+   "image",
+   "text",
+   "text_color",
+   "text_color_disabled",
+   "wraplength"
+  ],
+  "tk_passthrough": [
+   "cursor",
+   "justify",
+   "padx",
+   "pady",
+   "state",
+   "takefocus",
+   "textvariable",
+   "underline"
+  ]
+ },
+ "CTkBaseClass": {
+  "init": [
+   "master",
+   "width",
+   "height",
+   "bg_color"
+  ],
+  "bases": [
+   "tkinter.Frame",
+   "CTkAppearanceModeBaseClass",
+   "CTkScalingBaseClass"
+  ],
+  "kwargs": true,
+  "configure": [
+   "bg_color",
+   "height",
+   "width"
+  ],
+  "tk_passthrough": [
+   "cursor"
+  ]
+ },
+ "CTkImage": {
+  "init": [
+   "light_image",
+   "dark_image",
+   "size"
+  ],
+  "bases": [],
+  "kwargs": false,
+  "configure": [
+   "dark_image",
+   "light_image",
+   "size"
+  ]
+ },
+ "CTkFont": {
+  "init": [
+   "family",
+   "size",
+   "weight",
+   "slant",
+   "underline",
+   "overstrike"
+  ],
+  "bases": [
+   "Font"
+  ],
+  "kwargs": false,
+  "configure": [
+   "family",
+   "size"
+  ]
+ },
+ "CTkCanvas": {
+  "init": [],
+  "bases": [
+   "tkinter.Canvas"
+  ],
+  "kwargs": true
+ },
+ "CTkAppearanceModeBaseClass": {
+  "init": [],
+  "bases": [],
+  "kwargs": false
+ },
+ "CTkScalingBaseClass": {
+  "init": [
+   "scaling_type"
+  ],
+  "bases": [],
+  "kwargs": false
+ }
+}
