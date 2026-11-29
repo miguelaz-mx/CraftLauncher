@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 LAUNCHER_NAME = "CraftLauncher"
-LAUNCHER_VERSION = "1.1.2"
+LAUNCHER_VERSION = "1.1.3"
 USER_AGENT = f"{LAUNCHER_NAME}/{LAUNCHER_VERSION}"
 
 VERSION_MANIFEST_URL = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
