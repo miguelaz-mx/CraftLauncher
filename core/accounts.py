@@ -5,12 +5,12 @@ import time
 import uuid
 from dataclasses import asdict, dataclass
 
-from .constants import launcher_dir
+from .constants import data_dir
 from .http import atomic_write_text
 
 USERNAME_RE = re.compile(r"^[A-Za-z0-9_]{3,16}$")
 
-_ACCOUNTS_FILE = launcher_dir() / "accounts.json"
+_ACCOUNTS_FILE = data_dir() / "accounts.json"
 
 
 def offline_uuid(username: str) -> str:

@@ -2,12 +2,12 @@ import json
 import shutil
 from pathlib import Path
 
-from .constants import launcher_dir
+from .constants import data_dir
 from .http import atomic_write_text
 from .sysutil import safe_filename
 
-SKINS_DIR = launcher_dir() / "skins"
-SKINS_DB = launcher_dir() / "skins.json"
+SKINS_DIR = data_dir() / "skins"
+SKINS_DB = data_dir() / "skins.json"
 VALID_SIZES = {(64, 64), (64, 32), (128, 128), (128, 64)}
 
 

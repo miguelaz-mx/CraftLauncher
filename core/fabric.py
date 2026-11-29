@@ -4,10 +4,10 @@ from pathlib import Path
 
 import requests
 
-from .constants import FABRIC_META_BASE, launcher_dir
+from .constants import FABRIC_META_BASE, cache_dir
 from .http import atomic_write_text, get_json, save_json
 
-_CACHE = launcher_dir() / "cache" / "fabric.json"
+_CACHE = cache_dir() / "fabric.json"
 _TTL = 6 * 3600
 
 

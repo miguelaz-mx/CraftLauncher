@@ -8,10 +8,10 @@ from urllib.parse import urljoin
 
 import requests
 
-from .constants import NEWS_CONTENT_BASE, NEWS_FEED_URL, NEWS_PAGE_URL, launcher_dir
+from .constants import NEWS_CONTENT_BASE, NEWS_FEED_URL, NEWS_PAGE_URL, cache_dir
 from .http import atomic_write_text, download_file
 
-_CACHE_DIR = launcher_dir() / "cache"
+_CACHE_DIR = cache_dir()
 _FEED_CACHE = _CACHE_DIR / "news.json"
 _IMAGES_DIR = _CACHE_DIR / "news"
 _TTL = 3 * 3600

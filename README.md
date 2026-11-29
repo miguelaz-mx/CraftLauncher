@@ -2,6 +2,14 @@
 
 - Es un launcher de minecraft que funciona sin cuenta de microsoft 
 
+### Descargas
+
+| Sistema operativo | Archivo | Formato |
+|:------------------|:--------|:--------|
+| Linux | `craftlauncher_1.1.2_amd64` | `.deb` |
+| Windows | `CraftLauncher-Setup-1.1.2` | `.exe` |
+
+
 ### Requisitos
 - Python 3.10 o superior con `tkinter` ; en Linux Debian es: `sudo apt install python3-tk`.
 - Las dependencias que usa el launcher estan en `requirements.txt`.

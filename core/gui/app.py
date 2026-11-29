@@ -9,7 +9,7 @@ import customtkinter as ctk
 
 from .. import fabric as fabric_mod
 from ..accounts import Account, get_account, load_accounts
-from ..constants import LAUNCHER_NAME, LAUNCHER_VERSION, launcher_dir
+from ..constants import LAUNCHER_NAME, LAUNCHER_VERSION, cache_dir
 from ..http import make_session
 from ..launch import prepare_launch, run_launch
 from ..settings import game_paths, load_settings, save_settings
@@ -28,6 +28,10 @@ from .theme import font
 from .util import alive, bridge
 from .versions_page import VersionsPage
 from .widgets import ToastHost
+from tkinter import messagebox
+
+from .. import updater
+from .update_dialog import UpdateDialog
 
 NAV = [("home", "Inicio", "home"), ("versions", "Versiones", "layers"), ("mods", "Mods", "cube"), ("console", "Consola", "terminal")]
 TITLES = {
@@ -70,6 +74,9 @@ class App(ctk.CTk):
         self._last_progress = 0.0
         self._dialogs: dict = {}
         self._closing = False
+        self._pending_release = None
+        self._update_checking = False
+        self._update_downloading = False
 
         bridge.attach(self)
         self.grid_columnconfigure(1, weight=1)
@@ -230,28 +237,31 @@ class App(ctk.CTk):
         if self.use_fabric:
             self._load_loaders()
         self.pages["home"].load_news()
+         # Comprobación discreta de actualizaciones después del arranque.
+        if sys.platform == "win32":
+            self.after(3000, lambda: self.check_for_updates(manual=False))
 
     def _set_icon(self):
         try:
             pil = self.images.logo_pil(256)
             if sys.platform.startswith("win"):
-                ico = launcher_dir() / "cache" / "icon.ico"
+                ico = cache_dir() / "icon.ico"
                 ico.parent.mkdir(parents=True, exist_ok=True)
                 pil.save(ico, sizes=[(16, 16), (32, 32), (48, 48), (256, 256)])
-                self.after(300, lambda: self._safe(lambda: self.iconbitmap(str(ico))))  
+                self.after(300, lambda: self._safe(lambda: self.iconbitmap(str(ico))))
             else:
                 from PIL import ImageTk
 
                 self._icon = ImageTk.PhotoImage(pil)
                 self.iconphoto(True, self._icon)
-        except Exception:  
+        except Exception:
             pass
 
     @staticmethod
     def _safe(fn):
         try:
             fn()
-        except Exception:  
+        except Exception:
             pass
 
     def show_login(self, cancelable: bool = True):
@@ -410,7 +420,7 @@ class App(ctk.CTk):
         def worker():
             try:
                 ok = version in fabric_mod.supported_game_versions(make_session())
-            except Exception: 
+            except Exception:
                 ok = None
             bridge.post(self._fabric_checked, version, ok)
 
@@ -489,7 +499,7 @@ class App(ctk.CTk):
                 plan, log=lambda m: post(self.log, m),
                 on_exit=lambda code: post(self._on_game_exit, code, plan, box.get("handle")), detach=detach,
             )
-        except Exception as exc: 
+        except Exception as exc:
             post(self._on_launch_error, exc, traceback.format_exc())
             return
         post(self._on_game_started, plan, detach)
@@ -542,6 +552,206 @@ class App(ctk.CTk):
         self.set_state("error", message[:90])
         self.toast(message, "error")
 
+    def check_for_updates(self, manual=False):
+        if sys.platform != "win32":
+            if manual:
+                self.toast(
+                    "Las actualizaciones automáticas estarán disponibles "
+                    "en Windows. El paquete Debian se integrará más adelante.",
+                    "info",
+                )
+            return
+
+        if self._update_checking:
+            if manual:
+                self.toast("Ya se está comprobando si hay actualizaciones.", "info")
+            return
+
+        self._update_checking = True
+
+        if manual:
+            self.toast("Buscando actualizaciones...", "info")
+
+        def worker():
+            try:
+                release = updater.check_for_update(make_session())
+                bridge.post(self._update_check_done, release, "", manual)
+            except Exception as exc:
+                bridge.post(
+                    self._update_check_done,
+                    None,
+                    describe_error(exc),
+                    manual,
+                )
+
+        threading.Thread(
+            target=worker,
+            daemon=True,
+            name="update-check",
+        ).start()
+
+    def _update_check_done(self, release, error, manual):
+        self._update_checking = False
+
+        if self._closing:
+            return
+
+        if error:
+            if manual:
+                self.toast(f"No se pudo buscar actualizaciones: {error}", "error")
+            else:
+                self.log(f"Comprobación automática de actualizaciones: {error}")
+            return
+
+        if release is None:
+            if manual:
+                self.toast("CraftLauncher ya está actualizado.", "ok")
+            return
+
+        self._pending_release = release
+
+        settings = self.pages.get("settings")
+        if settings and alive(settings):
+            settings.set_update_available(release)
+
+        self.toast(
+            f"CraftLauncher {release.version} está disponible.",
+            "ok",
+        )
+
+        if manual:
+            self.open_update_dialog()
+
+    def open_update_dialog(self):
+        if sys.platform != "win32":
+            self.toast(
+                "El instalador de Windows no se puede ejecutar en Debian.",
+                "warn",
+            )
+            return
+
+        if not self._pending_release:
+            self.check_for_updates(manual=True)
+            return
+
+        self._open_dialog(
+            "update",
+            lambda: UpdateDialog(self, self._pending_release),
+        )
+
+    def download_update(self, release, dialog):
+        if self.launch_state in ("busy", "playing"):
+            dialog.download_failed(
+                "No puedes actualizar mientras Minecraft está ejecutándose."
+            )
+            return
+
+        if self._update_downloading:
+            dialog.download_failed("Ya hay una descarga en curso.")
+            return
+
+        self._update_downloading = True
+
+        def report_progress(done, total, *extra):
+            bridge.post(dialog.set_progress, done, total)
+
+        def worker():
+            try:
+                path = updater.download_update(
+                    release,
+                    make_session(),
+                    progress=report_progress,
+                )
+                bridge.post(self._update_download_done, dialog, path, "")
+            except Exception as exc:
+                bridge.post(
+                    self._update_download_done,
+                    dialog,
+                    None,
+                    describe_error(exc),
+                )
+
+        threading.Thread(
+            target=worker,
+            daemon=True,
+            name="update-download",
+        ).start()
+
+    def _update_download_done(self, dialog, path, error):
+        self._update_downloading = False
+
+        if self._closing or not alive(dialog):
+            return
+
+        if error:
+            self.log(f"Error al descargar actualización: {error}")
+            dialog.download_failed(error)
+            return
+
+        dialog.download_finished(path)
+        self.toast("Actualización descargada y verificada.", "ok")
+
+    def install_update(self, installer_path):
+        if sys.platform != "win32":
+            self.toast("Este instalador solo funciona en Windows.", "error")
+            return
+
+        if self.launch_state in ("busy", "playing"):
+            self.toast(
+                "Cierra Minecraft antes de instalar la actualización.",
+                "warn",
+            )
+            return
+
+        from pathlib import Path
+
+        installer = Path(installer_path)
+
+        if not installer.is_file():
+            self.toast("No se encuentra el instalador descargado.", "error")
+            return
+
+        confirmed = messagebox.askyesno(
+            "Instalar actualización",
+            (
+                f"Se instalará CraftLauncher "
+                f"{self._pending_release.version}.\n\n"
+                "CraftLauncher se cerrará para iniciar el instalador.\n"
+                "Tus cuentas, configuraciones, mods y mundos se conservarán.\n\n"
+                "¿Deseas continuar?"
+            ),
+            parent=self,
+        )
+
+        if not confirmed:
+            return
+
+        try:
+            import ctypes
+
+            result = ctypes.windll.shell32.ShellExecuteW(
+                None,
+                "runas",
+                str(installer),
+                None,
+                str(installer.parent),
+                1,
+            )
+
+            if result <= 32:
+                raise OSError(
+                    f"Windows no pudo iniciar el instalador (código {result})."
+                )
+
+            self._on_close()
+
+        except Exception as exc:
+            self.toast(
+                f"No se pudo iniciar el instalador: {describe_error(exc)}",
+                "error",
+            )
+
+
     def _on_close(self):
         if self._closing:
             return
@@ -549,7 +759,7 @@ class App(ctk.CTk):
         bridge.detach()
         try:
             self.destroy()
-        except Exception: 
+        except Exception:
             pass
 
 

@@ -12,7 +12,7 @@ from . import theme
 from .theme import font
 from .util import alive, bridge
 from .widgets import card, entry, ghost_button, label, option_menu, primary_button, switch
-
+from ..constants import LAUNCHER_VERSION
 
 class SettingsPage(ctk.CTkFrame):
     def __init__(self, master, app):
@@ -100,12 +100,27 @@ class SettingsPage(ctk.CTkFrame):
         self.snapshots.grid(row=1, column=0, sticky="w", pady=(10, 0))
         self.show_news = switch(s, "Mostrar novedades en línea en Inicio")
         self.show_news.grid(row=2, column=0, sticky="w", pady=(10, 0))
+        s = self._section(
+            "Actualizaciones",
+            "Comprueba si existe una nueva versión de CraftLauncher."
+        )
 
-        s = self._section("Integraciones", "CurseForge exige una API key propia (console.curseforge.com). Modrinth no necesita nada.")
-        self.cf_key = ctk.StringVar()
-        e = entry(s, textvariable=self.cf_key, placeholder_text="API key de CurseForge (opcional)")
-        e.grid(row=0, column=0, sticky="ew")
-        e.configure(show="•")
+        self.update_status = label(
+            s,
+            f"Versión instalada: {LAUNCHER_VERSION}",
+            12,
+            color=theme.MUTED,
+            anchor="w",
+        )
+        self.update_status.grid(row=0, column=0, sticky="w")
+
+        self.update_btn = ghost_button(
+            s,
+            "Buscar actualizaciones",
+            self._check_updates,
+            width=190,
+        )
+        self.update_btn.grid(row=1, column=0, sticky="w", pady=(12, 0))
 
     def load(self, source: dict | None = None):
         cfg = source or self.app.config_data
@@ -117,7 +132,6 @@ class SettingsPage(ctk.CTkFrame):
         self.width.set(str(cfg.get("resolution_width", 0)))
         self.height.set(str(cfg.get("resolution_height", 0)))
         self.extra.set(str(cfg.get("extra_jvm_args", "")))
-        self.cf_key.set(str(cfg.get("curseforge_api_key", "")))
         for widget, key in ((self.fullscreen, "fullscreen"), (self.keep_open, "keep_open"),
                             (self.snapshots, "show_snapshots"), (self.show_news, "show_news")):
             widget.select() if cfg.get(key) else widget.deselect()
@@ -163,7 +177,6 @@ class SettingsPage(ctk.CTkFrame):
             "resolution_width": width, "resolution_height": height, "fullscreen": bool(self.fullscreen.get()),
             "extra_jvm_args": self.extra.get().strip(), "keep_open": bool(self.keep_open.get()),
             "show_snapshots": bool(self.snapshots.get()), "show_news": bool(self.show_news.get()),
-            "curseforge_api_key": self.cf_key.get().strip(),
         }, reload=True)
         self.app.toast("Ajustes guardados", "ok")
 
@@ -221,3 +234,19 @@ class SettingsPage(ctk.CTkFrame):
         else:
             self.java.set(str(path))
             self._set_status(f"Java listo: {path}", theme.ACCENT)
+
+    def _check_updates(self):
+        self.app.check_for_updates(manual=True)
+
+    def set_update_available(self, release):
+        if not alive(self):
+            return
+
+        self.update_status.configure(
+            text=f"Nueva versión disponible: {release.version}",
+            text_color=theme.ACCENT,
+        )
+        self.update_btn.configure(
+            text="Ver actualización",
+            command=self.app.open_update_dialog,
+        )

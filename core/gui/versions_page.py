@@ -200,7 +200,7 @@ class VersionsPage(ctk.CTkFrame):
         elif app.use_fabric:
             self.fabric_note.configure(text="Se instalará automáticamente al jugar.", text_color=theme.MUTED)
         else:
-            self.fabric_note.configure(text="Actívalo para usar mods de Modrinth/CurseForge.", text_color=theme.MUTED)
+            self.fabric_note.configure(text="Actívalo para usar mods de Modrinth.", text_color=theme.MUTED)
 
     def _on_fabric(self):
         self.app.set_fabric(bool(self.fabric_switch.get()))

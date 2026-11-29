@@ -36,7 +36,7 @@ def cli_prepare(args) -> int:
     handle = None
     try:
         handle = run_launch(plan, log=print)
-        return handle.wait()  # termina cuando se cierra el juego (antes quedaba un bucle infinito)
+        return handle.wait()
     except KeyboardInterrupt:
         print("\nInterrumpido; cerrando el juego...")
         if handle:
@@ -64,8 +64,6 @@ def main() -> int:
         from core.gui.app import run_app
     except ImportError as exc:
         print(f"No se pudo cargar la interfaz gráfica: {exc}", file=sys.stderr)
-        print("Instala las dependencias: pip install -r requirements.txt", file=sys.stderr)
-        print("En Linux también puede hacer falta tkinter: sudo apt install python3-tk", file=sys.stderr)
         return 1
     run_app()
     return 0

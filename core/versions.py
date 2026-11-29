@@ -1,13 +1,14 @@
+
 import json
 import time
 from pathlib import Path
 
 import requests
 
-from .constants import VERSION_MANIFEST_URL, launcher_dir
+from .constants import VERSION_MANIFEST_URL, cache_dir
 from .http import atomic_write_text, get_json
 
-_CACHE_DIR = launcher_dir() / "cache"
+_CACHE_DIR = cache_dir()
 _MANIFEST_CACHE = _CACHE_DIR / "manifest.json"
 _MANIFEST_TTL = 6 * 3600
 
