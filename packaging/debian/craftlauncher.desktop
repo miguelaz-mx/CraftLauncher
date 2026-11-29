@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=CraftLauncher
+Comment=Launcher de Minecraft Java
+Exec=/opt/CraftLauncher/CraftLauncher
+Icon=craftlauncher
+Terminal=false
+Categories=Game;
+StartupNotify=true
